@@ -1,79 +1,37 @@
-// загрузка мероприятий
+// Загрузка мероприятий из events.json
+fetch('events.json')
+.then(res => res.json())
+.then(data => {
 
-fetch("events.json")
+const eventsContainer = document.getElementById("events-container");
+const latestContainer = document.getElementById("latest-events");
 
-.then(response => response.json())
-
-.then(events => {
-
-const container = document.getElementById("events-container");
-const latest = document.getElementById("latest-events");
-
-
-// сортировка по дате
-
-events.sort((a,b)=> new Date(b.date) - new Date(a.date));
-
+// сортировка по дате (новые сверху)
+data.sort((a,b)=> new Date(b.date)-new Date(a.date));
 
 // вывод всех мероприятий
+data.forEach(event=>{
+let block=document.createElement('div');
+block.className="event";
 
-events.forEach(event=>{
-
-let photos="";
-
-event.photos.forEach(photo=>{
-
-photos+=`<img src="${photo}">`;
-
-});
-
-
-let card = document.createElement("div");
-
-card.className="event-card";
-
-card.innerHTML=`
-
-<div class="event-title">${event.title}</div>
-
-<div class="event-date">${event.date}</div>
-
-<p>${event.description}</p>
-
-<div class="event-gallery">
-
-${photos}
-
-</div>
-
-`;
-
-container.appendChild(card);
-
-});
-
-
-// последние мероприятия на главной
-
-events.slice(0,2).forEach(event=>{
-
-let block=document.createElement("div");
-
-block.className="event-card";
+let photos='';
+event.photos.forEach(p=>{photos+=`<img src="${p}" alt="${event.title}">`;});
 
 block.innerHTML=`
-
-<div class="event-title">${event.title}</div>
-
-<div class="event-date">${event.date}</div>
-
+<h3>${event.title}</h3>
+<p><b>Дата:</b> ${event.date}</p>
 <p>${event.description}</p>
-
+<div class="event-gallery">${photos}</div>
 `;
 
-latest.appendChild(block);
-
+eventsContainer.appendChild(block);
 });
 
+// последние 2 мероприятия на главной
+data.slice(0,2).forEach(event=>{
+let block=document.createElement('div');
+block.innerHTML=`<h4>${event.title}</h4><p>${event.date}</p>`;
+latestContainer.appendChild(block);
+});
 
 });

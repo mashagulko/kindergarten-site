@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Информация о группе</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="header-container">
+<h1>Информация о группе "Речецветик №10"</h1>
+<nav>
+<ul>
+<li><a href="index.html#home">Главная</a></li>
+<li><a href="index.html#about">О группе</a></li>
+<li><a href="index.html#events">Мероприятия</a></li>
+<li><a href="info.html">Информация</a></li>
+<li><a href="index.html#contacts">Контакты</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main class="section-light">
+<div id="info-container"></div>
+</main>
+
+<footer>
+<p>&copy; 2026 Группа "Речецветик №10"</p>
+</footer>
+
+<script>
+// Загрузка информации из info.json
+fetch('info.json')
+.then(res => res.json())
+.then(data => {
+const container = document.getElementById('info-container');
+data.forEach(item => {
+let block = document.createElement('div');
+block.className = "info-item";
+let photos='';
+item.photos.forEach(p => {photos+=`<img src="${p}" alt="${item.title}">`;});
+block.innerHTML=`<h3>${item.title}</h3><p>${item.description}</p><div class="event-gallery">${photos}</div>`;
+container.appendChild(block);
+});
+});
+</script>
+
+</body>
+</html>
