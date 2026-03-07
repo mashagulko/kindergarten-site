@@ -106,3 +106,42 @@ padding:15px 0;
 nav ul{flex-direction:column;}
 .event-gallery img{width:100%;}
 }
+/* просмотр фото */
+
+.event-photo{
+cursor:pointer;
+transition:0.3s;
+}
+
+.event-photo:hover{
+transform:scale(1.05);
+}
+
+.modal{
+display:none;
+position:fixed;
+z-index:1000;
+padding-top:60px;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background-color:rgba(0,0,0,0.9);
+}
+
+.modal-content{
+margin:auto;
+display:block;
+max-width:80%;
+max-height:80%;
+border-radius:10px;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:40px;
+color:white;
+font-size:40px;
+cursor:pointer;
+}
