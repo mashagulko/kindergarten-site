@@ -1,0 +1,80 @@
+body{
+font-family: Arial;
+margin:0;
+background:#f8f8ff;
+}
+
+header{
+background:#ffcc66;
+padding:20px;
+text-align:center;
+}
+
+nav ul{
+list-style:none;
+padding:0;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+nav a{
+text-decoration:none;
+font-weight:bold;
+color:#333;
+}
+
+section{
+padding:40px;
+max-width:900px;
+margin:auto;
+}
+
+.main-photo{
+width:100%;
+max-width:500px;
+border-radius:10px;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.gallery img{
+width:200px;
+border-radius:10px;
+}
+
+.event{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.event img{
+width:200px;
+border-radius:8px;
+margin:5px;
+}
+
+.event-gallery{
+display:flex;
+flex-wrap:wrap;
+}
+
+@media(max-width:600px){
+
+nav ul{
+flex-direction:column;
+}
+
+.event img{
+width:100%;
+}
+
+}
