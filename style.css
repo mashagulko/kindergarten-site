@@ -1,80 +1,207 @@
 body{
-font-family: Arial;
+
 margin:0;
-background:#f8f8ff;
-}
-
-header{
-background:#ffcc66;
-padding:20px;
-text-align:center;
-}
-
-nav ul{
-list-style:none;
-padding:0;
-display:flex;
-justify-content:center;
-gap:20px;
-flex-wrap:wrap;
-}
-
-nav a{
-text-decoration:none;
-font-weight:bold;
+font-family:Segoe UI, Arial;
+background:#f6f9ff;
 color:#333;
+
 }
 
-section{
-padding:40px;
-max-width:900px;
+
+.header{
+
+background:linear-gradient(135deg,#ffcf6e,#ff9ac6);
+text-align:center;
+padding:40px 20px;
+color:white;
+
+}
+
+
+.subtitle{
+
+margin-top:5px;
+font-size:18px;
+
+}
+
+
+.nav{
+
+margin-top:20px;
+
+}
+
+
+.nav a{
+
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:600;
+transition:0.3s;
+
+}
+
+.nav a:hover{
+
+opacity:0.7;
+
+}
+
+
+.section{
+
+max-width:1000px;
 margin:auto;
+padding:60px 20px;
+
 }
 
-.main-photo{
-width:100%;
-max-width:500px;
-border-radius:10px;
+
+.hero{
+
+display:flex;
+align-items:center;
+gap:40px;
+flex-wrap:wrap;
+
 }
+
+
+.hero-image{
+
+width:350px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+
+}
+
+
+.hero-text{
+
+flex:1;
+
+}
+
 
 .gallery{
+
 display:flex;
 flex-wrap:wrap;
-gap:10px;
+gap:15px;
+
 }
+
 
 .gallery img{
+
 width:200px;
-border-radius:10px;
+border-radius:12px;
+transition:0.3s;
+cursor:pointer;
+
 }
 
-.event{
+
+.gallery img:hover{
+
+transform:scale(1.05);
+
+}
+
+
+.events-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+
+}
+
+
+.event-card{
+
 background:white;
 padding:20px;
-margin-bottom:20px;
-border-radius:10px;
-box-shadow:0 2px 5px rgba(0,0,0,0.1);
+border-radius:16px;
+box-shadow:0 6px 20px rgba(0,0,0,0.07);
+transition:0.3s;
+
 }
 
-.event img{
-width:200px;
-border-radius:8px;
-margin:5px;
+
+.event-card:hover{
+
+transform:translateY(-5px);
+
 }
+
+
+.event-title{
+
+font-size:20px;
+font-weight:600;
+
+}
+
+
+.event-date{
+
+color:#777;
+font-size:14px;
+margin-bottom:10px;
+
+}
+
 
 .event-gallery{
+
 display:flex;
+gap:10px;
 flex-wrap:wrap;
+margin-top:10px;
+
 }
 
-@media(max-width:600px){
 
-nav ul{
+.event-gallery img{
+
+width:120px;
+border-radius:10px;
+
+}
+
+
+.contacts{
+
+text-align:center;
+
+}
+
+
+.footer{
+
+background:#eee;
+text-align:center;
+padding:20px;
+
+}
+
+
+@media(max-width:700px){
+
+.hero{
+
 flex-direction:column;
+text-align:center;
+
 }
 
-.event img{
+.hero-image{
+
 width:100%;
+
 }
 
 }

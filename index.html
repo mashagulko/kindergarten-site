@@ -1,89 +1,120 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Группа "Солнышко"</title>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Группа Солнышко</title>
 
 <link rel="stylesheet" href="style.css">
 
 </head>
+
+
 <body>
 
-<header>
-<h1>Группа "Речецветик"</h1>
-<p>Детский сад — дружба, игры и развитие</p>
 
-<nav>
-<ul>
-<li><a href="#home">Главная</a></li>
-<li><a href="#about">О группе</a></li>
-<li><a href="#gallery">Фотогалерея</a></li>
-<li><a href="#events">Мероприятия</a></li>
-<li><a href="#contacts">Контакты</a></li>
-</ul>
+<header class="header">
+
+<h1>☀ Группа "Солнышко"</h1>
+<p class="subtitle">Детский сад радости, дружбы и развития</p>
+
+<nav class="nav">
+
+<a href="#home">Главная</a>
+<a href="#about">О группе</a>
+<a href="#gallery">Фотогалерея</a>
+<a href="#events">Мероприятия</a>
+<a href="#contacts">Контакты</a>
+
 </nav>
 
 </header>
 
-<section id="home">
+
+<section id="home" class="section hero">
+
+<div class="hero-text">
 
 <h2>Добро пожаловать!</h2>
 
 <p>
-Мы рады приветствовать вас на сайте нашей группы.
-Здесь вы найдете новости, фотографии и информацию о наших мероприятиях.
+На нашем сайте вы можете посмотреть фотографии,
+узнать о мероприятиях и жизни нашей группы.
 </p>
 
-<img src="images/group.jpg" class="main-photo">
+</div>
 
-<h3>Последние мероприятия</h3>
-
-<div id="latest-events"></div>
+<img src="images/group.jpg" class="hero-image">
 
 </section>
 
-<section id="about">
 
-<h2>О группе</h2>
+<section class="section">
+
+<h2>Последние мероприятия</h2>
+
+<div id="latest-events" class="events-grid"></div>
+
+</section>
+
+
+<section id="about" class="section">
+
+<h2>О нашей группе</h2>
 
 <p>
+
 Наша группа — это дружная команда детей и воспитателей.
-Мы учимся, играем, развиваемся и проводим интересные мероприятия.
+Мы играем, учимся, занимаемся творчеством и проводим
+много интересных праздников и мероприятий.
+
 </p>
 
 </section>
 
-<section id="gallery">
+
+<section id="gallery" class="section">
 
 <h2>Фотогалерея</h2>
 
-<p>Фотографии нашей группы.</p>
-
 <div class="gallery">
+
 <img src="images/group.jpg">
+
 </div>
 
 </section>
 
-<section id="events">
+
+<section id="events" class="section">
 
 <h2>Мероприятия</h2>
 
-<div id="events-container"></div>
+<div id="events-container" class="events-grid"></div>
 
 </section>
 
-<section id="contacts">
+
+<section id="contacts" class="section contacts">
 
 <h2>Контакты</h2>
 
-<p>Детский сад №6</p>
+<p>Детский сад №1</p>
 <p>Телефон: +7 (000) 000-00-00</p>
 <p>Email: sad@example.ru</p>
 
 </section>
+
+
+<footer class="footer">
+
+<p>© Группа "Солнышко"</p>
+
+</footer>
+
 
 <script src="script.js"></script>
 

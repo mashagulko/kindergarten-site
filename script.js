@@ -1,51 +1,79 @@
-// Загружаем мероприятия из JSON
+// загрузка мероприятий
 
-fetch('events.json')
+fetch("events.json")
+
 .then(response => response.json())
-.then(data => {
 
-const eventsContainer = document.getElementById("events-container");
-const latestContainer = document.getElementById("latest-events");
+.then(events => {
 
-// сортировка мероприятий по дате (новые сверху)
-data.sort((a,b)=> new Date(b.date) - new Date(a.date));
+const container = document.getElementById("events-container");
+const latest = document.getElementById("latest-events");
+
+
+// сортировка по дате
+
+events.sort((a,b)=> new Date(b.date) - new Date(a.date));
+
 
 // вывод всех мероприятий
-data.forEach(event => {
 
-let eventBlock = document.createElement("div");
-eventBlock.className="event";
+events.forEach(event=>{
 
 let photos="";
 
 event.photos.forEach(photo=>{
+
 photos+=`<img src="${photo}">`;
+
 });
 
-eventBlock.innerHTML=`
-<h3>${event.title}</h3>
-<p><b>Дата:</b> ${event.date}</p>
+
+let card = document.createElement("div");
+
+card.className="event-card";
+
+card.innerHTML=`
+
+<div class="event-title">${event.title}</div>
+
+<div class="event-date">${event.date}</div>
+
 <p>${event.description}</p>
-<div class="event-gallery">${photos}</div>
+
+<div class="event-gallery">
+
+${photos}
+
+</div>
+
 `;
 
-eventsContainer.appendChild(eventBlock);
+container.appendChild(card);
 
 });
 
-// вывод последних 2 мероприятий на главной
 
-data.slice(0,2).forEach(event=>{
+// последние мероприятия на главной
+
+events.slice(0,2).forEach(event=>{
 
 let block=document.createElement("div");
 
+block.className="event-card";
+
 block.innerHTML=`
-<h4>${event.title}</h4>
-<p>${event.date}</p>
+
+<div class="event-title">${event.title}</div>
+
+<div class="event-date">${event.date}</div>
+
+<p>${event.description}</p>
+
 `;
 
-latestContainer.appendChild(block);
+latest.appendChild(block);
 
 });
+
 
 });
