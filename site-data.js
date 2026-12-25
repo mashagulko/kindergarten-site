@@ -30,7 +30,7 @@ window.kindergartenSiteData = {
       "date": "2026-07-08",
       "description": "Праздник семьи — повод ещё раз сказать близким о своей любви. Ребята поздравили родных и сделали яркие фотографии с ромашками, символом этого летнего праздника.",
       "photos": [
-        "images/День семьи любви верности\n.jpeg",
+        "images/family-day-kids.jpeg",
         "images/День семьи любви верности.jpeg"
       ]
     }
@@ -38,12 +38,12 @@ window.kindergartenSiteData = {
   "gallery": [
     {
       "title": "Рисуем и придумываем",
-      "src": "images/Вот такие котики\n.jpeg",
+      "src": "images/cats-art.jpeg",
       "alt": "Детские рисунки котиков"
     },
     {
       "title": "Строим большой город",
-      "src": "images/Наши строители\n.jpeg",
+      "src": "images/building-together.jpeg",
       "alt": "Дети строят из больших кубиков"
     },
     {
