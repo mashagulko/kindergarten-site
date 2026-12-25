@@ -1,52 +1,49 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Информация о группе</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f28e4b">
+  <title>Информация и памятки — «Речецветик №10»</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-container">
+      <a class="brand" href="index.html">Группа «Речецветик №10»</a>
+      <p class="header-subtitle">Полезная информация для родителей</p>
+      <nav aria-label="Главная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html#about">О группе</a></li>
+          <li><a href="index.html#events">События</a></li>
+          <li><a href="gallery.html">Наши будни</a></li>
+          <li><a class="active" href="info.html" aria-current="page">Информация</a></li>
+          <li><a href="index.html#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<header>
-<div class="header-container">
-<h1>Информация о группе "Речецветик №10"</h1>
-<nav>
-<ul>
-<li><a href="index.html#home">Главная</a></li>
-<li><a href="index.html#about">О группе</a></li>
-<li><a href="index.html#events">Мероприятия</a></li>
-<li><a href="info.html">Информация</a></li>
-<li><a href="index.html#contacts">Контакты</a></li>
-</ul>
-</nav>
-</div>
-</header>
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">Полезно знать</p>
+      <h1>Памятки для родителей</h1>
+      <p>Собрали здесь материалы о безопасности детей дома, на улице и в детском саду. Нажмите на памятку, чтобы рассмотреть её крупнее.</p>
+    </section>
+    <section id="info-container" class="info-list" aria-live="polite"></section>
+  </main>
 
-<main class="section-light">
-<div id="info-container"></div>
-</main>
+  <footer><p>© 2026 Группа «Речецветик №10»</p></footer>
 
-<footer>
-<p>&copy; 2026 Группа "Речецветик №10"</p>
-</footer>
-
-<script>
-// Загрузка информации из info.json
-fetch('info.json')
-.then(res => res.json())
-.then(data => {
-const container = document.getElementById('info-container');
-data.forEach(item => {
-let block = document.createElement('div');
-block.className = "info-item";
-let photos='';
-item.photos.forEach(p => {photos+=`<img src="${p}" alt="${item.title}">`;});
-block.innerHTML=`<h3>${item.title}</h3><p>${item.description}</p><div class="event-gallery">${photos}</div>`;
-container.appendChild(block);
-});
-});
-</script>
-
+  <div id="photo-viewer" class="photo-viewer" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+    <button class="viewer-close" type="button" aria-label="Закрыть фотографию">×</button>
+    <figure>
+      <img class="viewer-image" alt="">
+      <figcaption class="viewer-caption"></figcaption>
+    </figure>
+  </div>
+  <script src="site-data.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

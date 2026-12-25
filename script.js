@@ -1,63 +1,166 @@
-fetch('events.json')
-.then(res => res.json())
-.then(data => {
+(() => {
+  const imageViewer = document.querySelector("#photo-viewer");
+  const viewerImage = imageViewer?.querySelector(".viewer-image");
+  const viewerCaption = imageViewer?.querySelector(".viewer-caption");
+  const closeButton = imageViewer?.querySelector(".viewer-close");
+  let lastPhotoButton = null;
 
-const container = document.getElementById("events-container");
+  function loadData(name) {
+    const data = window.kindergartenSiteData?.[name];
+    if (!data) throw new Error(`Нет данных для раздела ${name}`);
+    return data;
+  }
 
-// сортировка по дате
-data.sort((a,b)=> new Date(b.date)-new Date(a.date));
+  function showMessage(container, message) {
+    const paragraph = document.createElement("p");
+    paragraph.className = "empty-state";
+    paragraph.textContent = message;
+    container.replaceChildren(paragraph);
+  }
 
-data.forEach(event=>{
+  function createPhotoButton(photo, context) {
+    const button = document.createElement("button");
+    button.className = "photo-button";
+    button.type = "button";
+    button.setAttribute("aria-label", `Открыть фотографию: ${photo.alt || context}`);
 
-let block=document.createElement("div");
-block.className="event";
+    const image = document.createElement("img");
+    image.src = photo.src;
+    image.alt = photo.alt || context;
+    image.loading = "lazy";
+    image.decoding = "async";
+    button.append(image);
+    return button;
+  }
 
-let photos="";
+  function appendPhotoGrid(parent, photos, context) {
+    if (!photos?.length) return;
+    const grid = document.createElement("div");
+    grid.className = "photo-grid";
+    photos.forEach((entry) => {
+      const photo = typeof entry === "string" ? { src: entry, alt: context } : entry;
+      grid.append(createPhotoButton(photo, context));
+    });
+    parent.append(grid);
+  }
 
-event.photos.forEach(photo=>{
-photos+=`<img src="${photo}" class="event-photo">`;
-});
+  function renderEvents() {
+    const container = document.querySelector("#events-container");
+    if (!container) return;
 
-block.innerHTML=`
-<h3>${event.title}</h3>
-<p><b>Дата:</b> ${event.date}</p>
-<p>${event.description}</p>
-<div class="event-gallery">${photos}</div>
-`;
+    try {
+      const events = loadData("events");
+      events.sort((left, right) => right.date.localeCompare(left.date));
 
-container.appendChild(block);
+      events.forEach((event) => {
+        const card = document.createElement("article");
+        card.className = "event-card";
 
-});
+        const title = document.createElement("h3");
+        title.textContent = event.title;
+        card.append(title);
 
-enableImageViewer();
+        const date = document.createElement("time");
+        date.className = "event-date";
+        date.dateTime = event.date;
+        date.textContent = new Intl.DateTimeFormat("ru-RU", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(new Date(`${event.date}T12:00:00`));
+        card.append(date);
 
-});
+        const description = document.createElement("p");
+        description.textContent = event.description;
+        card.append(description);
 
+        appendPhotoGrid(card, event.photos, event.title);
+        container.append(card);
+      });
+    } catch (error) {
+      showMessage(container, "События временно не загрузились. Попробуйте открыть страницу позже.");
+    }
+  }
 
-// функция открытия фото
-function enableImageViewer(){
+  function renderGallery() {
+    const container = document.querySelector("#gallery-container");
+    if (!container) return;
 
-const modal = document.getElementById("modal");
-const modalImg = document.getElementById("modal-img");
-const close = document.querySelector(".close");
+    try {
+      const photos = loadData("gallery");
+      photos.forEach((photo) => {
+        const card = document.createElement("article");
+        card.className = "photo-card";
+        card.append(createPhotoButton(photo, photo.title));
+        const caption = document.createElement("p");
+        caption.className = "photo-caption";
+        caption.textContent = photo.title;
+        card.append(caption);
+        container.append(card);
+      });
+    } catch (error) {
+      showMessage(container, "Фотографии временно не загрузились. Попробуйте открыть страницу позже.");
+    }
+  }
 
-document.querySelectorAll(".event-photo").forEach(img=>{
+  function renderInformation() {
+    const container = document.querySelector("#info-container");
+    if (!container) return;
 
-img.onclick=function(){
+    try {
+      const sections = loadData("info");
+      sections.forEach((section) => {
+        const card = document.createElement("article");
+        card.className = "info-card";
 
-modal.style.display="block";
-modalImg.src=this.src;
+        const title = document.createElement("h2");
+        title.textContent = section.title;
+        card.append(title);
 
-}
+        const description = document.createElement("p");
+        description.textContent = section.description;
+        card.append(description);
 
-});
+        appendPhotoGrid(card, section.photos, section.title);
+        container.append(card);
+      });
+    } catch (error) {
+      showMessage(container, "Памятки временно не загрузились. Попробуйте открыть страницу позже.");
+    }
+  }
 
-close.onclick=function(){
-modal.style.display="none";
-}
+  function closeViewer() {
+    if (!imageViewer?.classList.contains("is-open")) return;
+    imageViewer.classList.remove("is-open");
+    imageViewer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lastPhotoButton?.focus();
+  }
 
-modal.onclick=function(){
-modal.style.display="none";
-}
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".photo-button");
+    if (button && imageViewer && viewerImage && viewerCaption) {
+      const image = button.querySelector("img");
+      if (!image) return;
+      lastPhotoButton = button;
+      viewerImage.src = image.src;
+      viewerImage.alt = image.alt;
+      viewerCaption.textContent = image.alt;
+      imageViewer.classList.add("is-open");
+      imageViewer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      closeButton?.focus();
+      return;
+    }
 
-}
+    if (event.target === imageViewer || event.target === closeButton) closeViewer();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeViewer();
+  });
+
+  renderEvents();
+  renderGallery();
+  renderInformation();
+})();

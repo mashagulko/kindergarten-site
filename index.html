@@ -1,93 +1,85 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Группа "Речецветик №10"</title>
-
-<link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f28e4b">
+  <title>Группа «Речецветик №10»</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-container">
+      <a class="brand" href="index.html">Группа «Речецветик №10»</a>
+      <p class="header-subtitle">Дружба, игры и развитие</p>
+      <nav aria-label="Главная навигация">
+        <ul>
+          <li><a class="active" href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="#about">О группе</a></li>
+          <li><a href="#events">События</a></li>
+          <li><a href="gallery.html">Наши будни</a></li>
+          <li><a href="info.html">Информация</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<header>
-<div class="header-container">
-<h1>Группа "Речецветик №10"</h1>
-<p>Дружба, игры и развитие для наших малышей</p>
+  <main>
+    <section id="home" class="welcome-panel">
+      <div class="welcome-copy">
+        <p class="eyebrow">Детский сад «Теремок №6»</p>
+        <h1>Добро пожаловать!</h1>
+        <p>Здесь мы делимся новостями группы, памятками для родителей и фотографиями наших занятий и праздников.</p>
+        <a class="primary-link" href="gallery.html">Заглянуть в наши будни</a>
+      </div>
+      <img src="images/Праздник осени.jpeg" class="welcome-photo" alt="Ребята на празднике осени">
+    </section>
 
-<nav>
-<ul>
-<li><a href="#home">Главная</a></li>
-<li><a href="#about">О группе</a></li>
-<li><a href="#events">Мероприятия</a></li>
-<li><a href="info.html">Информация</a></li>
-<li><a href="#contacts">Контакты</a></li>
-</ul>
-</nav>
+    <section id="about" class="content-section">
+      <div class="section-heading">
+        <p class="eyebrow">Знакомьтесь</p>
+        <h2>О группе</h2>
+      </div>
+      <div class="about-layout">
+        <p>Группа «Речецветик №10» — дружная команда детей и воспитателей. Мы играем, учимся, мастерим, исследуем окружающий мир и вместе отмечаем праздники.</p>
+        <img src="images/Наши строители1.jpeg" class="about-photo" alt="Ребята вместе строят из больших кубиков">
+      </div>
+    </section>
 
-</div>
-</header>
+    <section id="events" class="content-section section-tinted">
+      <div class="section-heading">
+        <p class="eyebrow">Важные даты</p>
+        <h2>События и праздники</h2>
+        <p>Новости группы с датами и фотографиями.</p>
+      </div>
+      <div id="events-container" class="events-list" aria-live="polite"></div>
+    </section>
 
-<main>
+    <section id="contacts" class="content-section">
+      <div class="section-heading">
+        <p class="eyebrow">Будем на связи</p>
+        <h2>Контакты</h2>
+      </div>
+      <div class="contacts-grid">
+        <p><b>Детский сад</b><span>«Теремок №6»</span></p>
+        <p><b>Телефон</b><a href="tel:+78635042626">+7 (863 50) 4 26 26</a></p>
+        <p><b>Email</b><a href="mailto:mdou-d@yandex.ru">mdou-d@yandex.ru</a></p>
+        <p><b>Адрес</b><span>346720, Ростовская область, г. Аксай, ул. Стекольная, 82</span></p>
+      </div>
+    </section>
+  </main>
 
-<section id="home" class="section-light">
+  <footer><p>© 2026 Группа «Речецветик №10»</p></footer>
 
-<h2>Добро пожаловать!</h2>
-
-<p>
-Рады приветствовать вас на сайте нашей группы детского сада.
-Здесь вы найдете новости, фотографии и информацию о наших мероприятиях.
-</p>
-
-<img src="images/group.jpg" class="main-photo" alt="Группа">
-
-</section>
-
-<section id="about" class="section-white">
-
-<h2>О группе</h2>
-
-<p>
-Группа «Речецветик №10» — это дружная команда детей и воспитателей.
-Мы играем, учимся и проводим интересные мероприятия.
-</p>
-
-<img src="images/group-2.jpg" class="info-photo">
-
-</section>
-
-<section id="events" class="section-light">
-
-<h2>Мероприятия</h2>
-
-<div id="events-container"></div>
-
-</section>
-
-<section id="contacts" class="section-white">
-
-<h2>Контакты</h2>
-
-<p><b>Детский сад:</b> Теремок №6</p>
-<p><b>Телефон:</b> +7 (863 50) 4 26 26</p>
-<p><b>Email:</b> mdou-d@yandex.ru</p>
-<p><b>Адрес:</b> 346720, Россия, Ростовская область, город Аксай, улица Стекольная 82</p>
-
-</section>
-
-</main>
-
-<footer>
-<p>© 2026 Группа "Речецветик №10"</p>
-</footer>
-
-<!-- окно просмотра фото -->
-<div id="modal" class="modal">
-<span class="close">&times;</span>
-<img class="modal-content" id="modal-img">
-</div>
-
-<script src="script.js"></script>
-
+  <div id="photo-viewer" class="photo-viewer" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" aria-hidden="true">
+    <button class="viewer-close" type="button" aria-label="Закрыть фотографию">×</button>
+    <figure>
+      <img class="viewer-image" alt="">
+      <figcaption class="viewer-caption"></figcaption>
+    </figure>
+  </div>
+  <script src="site-data.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
