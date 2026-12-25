@@ -44,6 +44,33 @@
     parent.append(grid);
   }
 
+  function appendVideoGrid(parent, videos) {
+    if (!videos?.length) return;
+    const grid = document.createElement("div");
+    grid.className = "video-grid";
+
+    videos.forEach((entry) => {
+      const videoInfo = typeof entry === "string" ? { src: entry, title: "Видео события" } : entry;
+      const figure = document.createElement("figure");
+      figure.className = "video-card";
+
+      const video = document.createElement("video");
+      video.src = videoInfo.src;
+      video.controls = true;
+      video.preload = "metadata";
+      video.playsInline = true;
+      video.setAttribute("aria-label", videoInfo.title);
+      figure.append(video);
+
+      const caption = document.createElement("figcaption");
+      caption.textContent = videoInfo.title;
+      figure.append(caption);
+      grid.append(figure);
+    });
+
+    parent.append(grid);
+  }
+
   function renderEvents() {
     const container = document.querySelector("#events-container");
     if (!container) return;
@@ -75,6 +102,7 @@
         card.append(description);
 
         appendPhotoGrid(card, event.photos, event.title);
+        appendVideoGrid(card, event.videos);
         container.append(card);
       });
     } catch (error) {
@@ -90,8 +118,17 @@
       const photos = loadData("gallery");
       photos.forEach((photo) => {
         const card = document.createElement("article");
-        card.className = "photo-card";
-        card.append(createPhotoButton(photo, photo.title));
+        const photoList = photo.photos || (photo.src ? [photo] : []);
+        const videos = photo.videos || [];
+        card.className = `photo-card${photoList.length > 1 ? " photo-album" : ""}`;
+
+        if (photoList.length === 1) {
+          card.append(createPhotoButton(photoList[0], photo.title));
+        } else if (photoList.length > 1) {
+          appendPhotoGrid(card, photoList, photo.title);
+        }
+        appendVideoGrid(card, videos);
+
         const caption = document.createElement("p");
         caption.className = "photo-caption";
         caption.textContent = photo.title;
@@ -122,6 +159,7 @@
         card.append(description);
 
         appendPhotoGrid(card, section.photos, section.title);
+        appendVideoGrid(card, section.videos);
         container.append(card);
       });
     } catch (error) {
